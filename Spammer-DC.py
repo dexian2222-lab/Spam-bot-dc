@@ -3,6 +3,7 @@ from discord.ext import commands
 from discord import app_commands
 import asyncio
 import time
+import os
 from typing import Optional
 
 INVITE_LINK = "Our discord jn reminder (for distribution)" 
@@ -163,5 +164,7 @@ async def sendmessage(
     except Exception as e:
         print(f"Unexpected error: {e}")
 
-token = input("Enter your bot token:MTUxMzc1NTIyOTEwMjAxNDQ2NA.GYMDM4.vGxRNaWIGJe9u_ixN8XCre1LwvysMm1snTIBNQ")
+token = os.environ.get("DISCORD_TOKEN")
+if not token:
+    raise RuntimeError("DISCORD_TOKEN environment variable is not set. Add it in the Railway dashboard.")
 bot.run(token)
