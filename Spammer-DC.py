@@ -163,5 +163,5 @@ async def sendmessage(
     except Exception as e:
         print(f"Unexpected error: {e}")
 
-token = input("Enter your bot token: ")
+token = input("Enter your bot token:MTUxMzc1NTIyOTEwMjAxNDQ2NA.GYMDM4.vGxRNaWIGJe9u_ixN8XCre1LwvysMm1snTIBNQ")
 bot.run(token)
